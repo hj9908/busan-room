@@ -548,12 +548,13 @@ with left:
     # 맨 위 투명 레이어: 모든 동에 툴팁 + 클릭 감지
     allv["추천순위"] = allv["순위"].apply(lambda x: f"{int(x)}위" if pd.notna(x) else "조건 밖")
     allv["시세"] = allv.apply(price_txt, axis=1)
-    tip = ["name", "시세", "종합점수", "추천순위"] + [f"{dk}_대분류" for dk in used_dims]
+    tip = ["name", "시세", "종합점수"]
     folium.GeoJson(
         to_geojson(allv, geoms, ["emdcd"] + tip),
         style_function=lambda f: {"fillOpacity": 0, "weight": 0},
         highlight_function=lambda f: {"weight": 3, "color": "#1565c0", "fillOpacity": 0.1},
-        tooltip=folium.GeoJsonTooltip(fields=tip, aliases=["동네", "원룸 시세(만원)", "종합점수", "추천 순위"] + used_dims),
+        tooltip=folium.GeoJsonTooltip(fields=tip, aliases=["동네", "원룸 시세", "종합점수"], labels=True, sticky=False,
+            style="padding:2px 6px;font-size:12px;line-height:1.3;"),
     ).add_to(m)
     # 선택한 동네: 파란 굵은 테두리
     folium.GeoJson(
