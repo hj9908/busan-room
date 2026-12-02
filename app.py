@@ -279,7 +279,9 @@ with st.sidebar:
     st.subheader("설정")
     api_key = st.text_input("Gemini API 키", type="password", value=default_key())
     if not api_key:
-        st.caption("키가 없으면 키워드 규칙 방식으로 동작해요.")
+        st.caption("키가 없으면 키워드 규칙 방식으로 동작해요. "
+                   "무료 키 발급: [Google AI Studio](https://aistudio.google.com/apikey) "
+                   "(입력한 키는 저장되지 않아요)")
     use_ai = st.toggle("AI로 문장 해석하기", value=bool(api_key))
     gu = st.multiselect("구 필터 (비우면 부산 전체)", sorted(gdf["sggnm"].unique()))
     topn = st.slider("추천 개수", 3, 20, 10)
