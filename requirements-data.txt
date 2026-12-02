@@ -1,3 +1,4 @@
 # prepare_data.py(데이터 재생성)를 돌릴 때만 필요
 -r requirements.txt
 geopandas>=1.0
+pillow
